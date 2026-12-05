@@ -5,6 +5,7 @@ Los textos están en T["es"] y T["en"]; la estructura, en PAGE.
 """
 from pathlib import Path
 
+SITE = "https://chip555-web.vercel.app/"  # cambiar acá cuando haya dominio propio
 REPO = "https://github.com/ChuchuTEA/Chip555"
 RELEASE = REPO + "/releases/latest"
 PACKS = "https://github.com/ChuchuTEA/chip555-packs/blob/main/CONTRIBUTING.md"
@@ -230,11 +231,13 @@ def page(t):
 <meta name="description" content="{t["desc"]}">
 <meta name="theme-color" content="#050505">
 <link rel="icon" href="{b}assets/img/logo.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="es" href="https://chuchutea.github.io/chip555-web/">
-<link rel="alternate" hreflang="en" href="https://chuchutea.github.io/chip555-web/en/">
+<link rel="alternate" hreflang="es" href="{SITE}">
+<link rel="alternate" hreflang="en" href="{SITE}en/">
+<link rel="canonical" href="{SITE}{"" if lang == "es" else "en/"}">
+<meta property="og:url" content="{SITE}{"" if lang == "es" else "en/"}">
 <meta property="og:title" content="{t["title"]}">
 <meta property="og:description" content="{t["desc"]}">
-<meta property="og:image" content="https://chuchutea.github.io/chip555-web/assets/img/kicad-{lang}.webp">
+<meta property="og:image" content="{SITE}assets/img/kicad-{lang}.webp">
 <link rel="preload" href="{b}assets/fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{b}assets/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{b}assets/style.css">
