@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chip555 — Revisa tu placa de KiCad antes de mandarla a fabricar</title>
+<meta name="description" content="Chip555 es un programa de código abierto que revisa esquemáticos y placas de KiCad y encuentra los errores que cuestan una placa, antes de fabricarla.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://chuchutea.github.io/chip555-web/">
+<link rel="alternate" hreflang="en" href="https://chuchutea.github.io/chip555-web/en/">
+<meta property="og:title" content="Chip555 — Revisa tu placa de KiCad antes de mandarla a fabricar">
+<meta property="og:description" content="Chip555 es un programa de código abierto que revisa esquemáticos y placas de KiCad y encuentra los errores que cuestan una placa, antes de fabricarla.">
+<meta property="og:image" content="https://chuchutea.github.io/chip555-web/assets/img/kicad-es.webp">
+<link rel="preload" href="assets/fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Chip555"><img src="assets/img/logo.svg" alt="" width="26" height="26">Chip555</a>
+  <ul><li><a href="#que-revisa">Qué revisa</a></li><li><a href="#cifras">Cifras</a></li><li><a href="#instalar">Instalar</a></li><li><a href="#ia">Para IA</a></li><li><a href="https://github.com/ChuchuTEA/Chip555">GitHub</a></li></ul>
+  <a class="lang" href="en/index.html" hreflang="en" aria-label="Read in English">EN</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div class="label">Código abierto <b>·</b> Windows <b>·</b> KiCad 6 a 10</div>
+  <h1>Revisa tu placa de KiCad antes de mandarla a <em>fabricar.</em></h1>
+  <p class="lead">Chip555 lee tu esquemático o tu PCB y encuentra los errores que cuestan una placa: un RESET flotante, un diodo al revés, un I2C sin pull-ups. Cada aviso dice de dónde sale y qué hacer.</p>
+  <div class="btns">
+    <a class="btn btn-red" href="https://github.com/ChuchuTEA/Chip555/releases/latest"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 1.5v9M4 7l4 4 4-4M2 14.5h12"/></svg>Descargar para Windows</a>
+    <a class="btn btn-ghost" href="https://github.com/ChuchuTEA/Chip555"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Contribuir en GitHub</a>
+  </div>
+  <p class="meta">v1.0 · Windows 10 y 11 · Sin GPU, sin IA, sin conexión</p>
+  <figure class="shot">
+    <img src="assets/img/chip555-kicad-es.gif" alt="Chip555 en el editor de placas de KiCad: clic en el botón, aparecen los hallazgos y al tocar uno se selecciona el componente" width="960" height="625" fetchpriority="high">
+  </figure>
+  <p class="cap">Placa demo: <a href="https://github.com/Hanqaqa/Easyduino">Easyduino Nano</a> de Hanqaqa (CERN-OHL-P-2.0), con un pin de GND pasado a +5V a propósito.</p>
+
+  <div class="stats" id="cifras"><div class="stat"><div class="n">98<small> %</small></div><p>de los errores sembrados, detectados</p></div><div class="stat"><div class="n">0,08<small></small></div><p>falsas alarmas confirmadas por placa</p></div><div class="stat"><div class="n">122<small></small></div><p>placas reales de código abierto medidas</p></div><div class="stat"><div class="n">0<small></small></div><p>datos que salen de tu PC</p></div></div>
+  <p class="stats-note">Método, límites y resultados en el <a href="https://github.com/ChuchuTEA/Chip555/blob/main/docs/Chip555_Validation_Report.pdf">informe de validación</a> (en inglés).</p>
+</div></section>
+
+<section class="block" id="que-revisa"><div class="wrap">
+  <div class="head"><div><div class="label">01 — Qué revisa</div><h2>Los errores que te cuestan una placa.</h2></div><p>Reglas escritas a partir de errores que placas reales llegaron a fabricar. Sin IA en la revisión: el mismo diseño siempre da el mismo resultado.</p></div>
+  <div class="checks"><div class="check"><div class="k">01 · POLARIDAD</div><h3>Diodos al revés</h3><p>Diodos de protección, de reset y P-MOSFET contra inversión de polaridad montados al revés.</p></div><div class="check"><div class="k">02 · PINES CRÍTICOS</div><h3>RESET y alimentación sueltos</h3><p>Pines de RESET, BOOT o de alimentación flotantes; masa conectada a una alimentación y al revés.</p></div><div class="check"><div class="k">03 · BUSES</div><h3>I2C sin pull-up</h3><p>SDA y SCL sin resistencia de pull-up, o con un valor que no sirve para el bus.</p></div><div class="check"><div class="k">04 · REGULADORES</div><h3>Capacitor de salida de los LDO</h3><p>Salida de regulador sin capacitor, o con menos capacidad de la que pide su datasheet.</p></div><div class="check"><div class="k">05 · CONECTORES</div><h3>USB-C</h3><p>CC en los pads equivocados, y diferencia de largo del par D+/D− en placas de alta velocidad.</p></div><div class="check"><div class="k">06 · TENSIONES</div><h3>Divisores de regulador</h3><p>El divisor de realimentación no da la tensión del riel. Chips alimentados por encima de su máximo absoluto.</p></div><div class="check"><div class="k">07 · EVIDENCIA</div><h3>La página del datasheet</h3><p>Cada aviso dice de dónde sale y, si encuentra el datasheet, muestra la página con el texto resaltado.</p></div><div class="check"><div class="k">08 · SÍMBOLOS</div><h3>Tu símbolo contra el oficial</h3><p>Pin por pin contra la librería de KiCad: nombres y tipos eléctricos, aunque tu símbolo diga passive.</p></div><div class="check kicad"><div class="k">09 · KICAD</div><h3>Más el ERC y el DRC de KiCad</h3><p>Corre el ERC y el DRC del propio KiCad (8 o posterior) en el mismo informe, sin repetir lo que ya explica.</p></div></div>
+  <div class="levels"><span><span class="tag t-c">CONFIRMADO</span>lo prueban las conexiones</span><span><span class="tag t-p">PROBABLE</span>revísalo o explica por qué está bien</span><span><span class="tag t-i">INFO</span>para tener en cuenta</span></div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="head"><div><div class="label">02 — Cómo se usa</div><h2>Donde ya trabajas.</h2></div><p>Desde KiCad, desde la terminal o desde un pendrive. El informe queda junto a tu proyecto.</p></div>
+  <div class="features"><div class="feature"><div class="txt"><div class="label">Informe</div><h3>Un informe que se puede trabajar.</h3><p>Un solo archivo HTML que funciona sin conexión. Termina con un veredicto de una línea.</p><ul><li>Filtrar por nivel y buscar por referencia o red</li><li>Marcar cada hallazgo como mirado, con barra de progreso</li><li>Clic en una página del datasheet para ampliarla</li><li>También en .md, para versionarlo con tu proyecto</li></ul></div><div class="pic"><img src="assets/img/informe.webp" alt="Informe interactivo de Chip555 con hallazgos CONFIRMADO y PROBABLE, filtros y buscador" width="1400" height="916" loading="lazy" decoding="async"></div></div><div class="feature"><div class="txt"><div class="label">KiCad</div><h3>Un botón dentro de KiCad.</h3><p>El instalador agrega «Revisar con Chip555» al editor de placas de KiCad 7 a 10, y lo quita al desinstalar.</p><ul><li>Clic en un hallazgo y el componente queda seleccionado en la placa</li><li>No hace falta Python ni configurar nada</li><li>Desde el esquemático, con la lista de materiales de KiCad</li></ul></div><div class="pic"><img src="assets/img/kicad-es.webp" alt="Ventana de Chip555 sobre el editor de placas de KiCad con un hallazgo seleccionado" width="960" height="625" loading="lazy" decoding="async"></div></div><div class="feature"><div class="txt"><div class="label">Portátil</div><h3>Modo pendrive.</h3><p>Descomprime la versión portátil en un pendrive y en cualquier PC haz doble clic en «Revisar todo»: busca los proyectos de KiCad, los revisa todos y abre un índice.</p><ul><li>No se instala nada</li><li>Nada se escribe fuera del pendrive</li><li>Los informes quedan en el pendrive</li></ul></div><div class="pic"><svg viewBox="0 0 640 420" role="img" aria-label="Pendrive con Chip555: Revisar todo e informes" style="font-family:Barlow,sans-serif">
+  <rect width="640" height="420" fill="#0B0C0D"/>
+  <path stroke="#1A1C1F" d="M0 60h640M0 120h640M0 180h640M0 240h640M0 300h640M0 360h640M80 0v420M160 0v420M240 0v420M320 0v420M400 0v420M480 0v420M560 0v420"/>
+  <g transform="translate(56 96)">
+    <rect x="0" y="40" width="62" height="34" fill="#26282C" stroke="#8C9096" stroke-width="2"/>
+    <rect x="12" y="50" width="10" height="6" fill="#8C9096"/><rect x="40" y="50" width="10" height="6" fill="#8C9096"/>
+    <rect x="62" y="22" width="150" height="70" fill="#1C3054" stroke="#8FA8D6" stroke-width="2"/>
+    <rect x="212" y="30" width="16" height="54" fill="#1C3054" stroke="#8FA8D6" stroke-width="2"/>
+    <circle cx="190" cy="57" r="5" fill="#F26B1D"/>
+    <text x="80" y="64" fill="#F2F2F0" font-size="20" font-weight="600" letter-spacing="1">CHIP555</text>
+  </g>
+  <g font-size="17" fill="#C9CCD0">
+    <text x="330" y="96" fill="#8C9096" font-size="13" letter-spacing="2">E:\ USB</text>
+    <text x="330" y="132">Chip555\</text>
+    <rect x="322" y="148" width="262" height="36" fill="#E1251B"/>
+    <text x="334" y="172" fill="#FFFFFF" font-weight="600">&#9654;  Revisar todo</text>
+    <text x="330" y="216">informes\</text>
+    <text x="352" y="248" fill="#8FA8D6">indice.html</text>
+    <text x="352" y="278">placa-sensor_revision.html</text>
+    <text x="352" y="308">fuente-5v_revision.html</text>
+  </g>
+  <g font-size="14" letter-spacing="2" font-weight="600">
+    <text x="56" y="250" fill="#F2F2F0">SIN INSTALAR</text>
+    <text x="56" y="276" fill="#8C9096">NADA SE ESCRIBE</text>
+    <text x="56" y="298" fill="#8C9096">FUERA DEL PENDRIVE</text>
+  </g>
+</svg></div></div></div>
+</div></section>
+
+<section class="block" id="ia"><div class="wrap">
+  <div class="ai">
+    <div>
+      <div class="label">03 — Para agentes de IA</div>
+      <h2 class="h2">Que tu agente revise antes de decir «listo».</h2>
+      <p><code>chip555 mcp</code> es un servidor MCP local para Claude, Cursor o cualquier generador de placas. Corre en tu PC, sin conexión, y es determinista: el mismo diseño, la misma respuesta.</p>
+      <div class="tools"><div><code>review_kicad_project</code><span>Un proyecto de KiCad en disco</span></div><div><code>review_design</code><span>Un circuito en JSON, sin archivos de KiCad</span></div><div><code>check_symbol</code><span>El pinout de un chip antes de usarlo</span></div><div><code>trace_net</code><span>Adónde va una red, o en qué red está un pin</span></div></div>
+    </div>
+    <div>
+      <div class="code"><div class="code-bar"><span class="label">Claude Desktop y Cursor</span><button class="copy" type="button" data-copy="c1">Copiar</button></div><pre id="c1">{
+  <span class="s">"mcpServers"</span>: {
+    <span class="s">"chip555"</span>: {
+      <span class="s">"command"</span>: "C:\\Users\\&lt;tu-usuario&gt;\\AppData\\Local\\Programs\\Chip555\\chip555.exe",
+      <span class="s">"args"</span>: ["mcp"]
+    }
+  }
+}</pre></div>
+      <div class="code"><div class="code-bar"><span class="label">Claude Code</span><button class="copy" type="button" data-copy="c2">Copiar</button></div><pre id="c2">claude mcp add chip555 -- "C:\Users\&lt;tu-usuario&gt;\AppData\Local\Programs\Chip555\chip555.exe" mcp</pre></div>
+      <p class="hint"><code>chip555 mcp --config</code> imprime este bloque con las rutas de tu PC.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="instalar"><div class="wrap">
+  <div class="head"><div><div class="label">04 — Instalar</div><h2>Tres pasos.</h2></div><p>Para Windows 10 y 11. No necesitas Python ni una GPU.</p></div>
+  <div class="steps"><div class="step"><div class="num">1</div><h3>Descarga</h3><p>Baja <code>Chip555-instalador-&lt;versión&gt;.exe</code> de la <a href="https://github.com/ChuchuTEA/Chip555/releases/latest">última versión</a> en GitHub.</p></div><div class="step"><div class="num">2</div><h3>Instala</h3><p>Ábrelo y elige el idioma. El instalador agrega el botón de Chip555 a KiCad.</p></div><div class="step"><div class="num">3</div><h3>Revisa</h3><p>Abre tu placa en KiCad y toca <strong>Revisar con Chip555</strong>. O arrastra el archivo sobre el programa.</p></div></div>
+  <div class="note"><strong>Windows puede avisarte.</strong> El instalador todavía no está firmado, así que SmartScreen puede mostrar «Windows protegió tu PC». Toca <strong>Más información → Ejecutar de todas formas</strong>. El código está en GitHub para que lo revises.</div>
+  <p class="alt">¿Prefieres el código? <code>git clone https://github.com/ChuchuTEA/Chip555</code> · <code>pip install -r requirements.txt</code> · <code>python chip555.py plugin</code></p>
+  <div class="btns" style="margin-top:28px"><a class="btn btn-red" href="https://github.com/ChuchuTEA/Chip555/releases/latest"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 1.5v9M4 7l4 4 4-4M2 14.5h12"/></svg>Descargar para Windows</a></div>
+</div></section>
+
+<section class="block" id="contribuir"><div class="wrap">
+  <div class="head"><div><div class="label">05 — Contribuir</div><h2>No hace falta programar.</h2></div><p>Cada falsa alarma que deja de aparecer y cada error real que aprende a detectar le ahorra una placa a alguien.</p></div>
+  <div class="contrib"><a class="card" href="https://github.com/ChuchuTEA/Chip555/issues/new/choose"><div class="label">5 min</div><h3>Reporta una falsa alarma</h3><p>O un error que Chip555 no vio. Lo más útil es el diseño, o las redes y pines involucrados.</p><span class="go">Abrir un issue →</span></a><a class="card" href="https://github.com/ChuchuTEA/chip555-packs/blob/main/CONTRIBUTING.md"><div class="label">10 min</div><h3>Revisa una Chip Card</h3><p>Compara una card con su datasheet. Dos revisiones de personas distintas la marcan como verificada.</p><span class="go">Ver Chip555-packs →</span></a><a class="card" href="https://github.com/ChuchuTEA/Chip555/blob/main/docs/TRADUCCIONES.md"><div class="label">20 min</div><h3>Traduce</h3><p>Revisa la traducción del informe y del instalador: portugués, francés, alemán, ruso, chino o japonés.</p><span class="go">Ver traducciones →</span></a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><a class="logo" href="#top"><img src="assets/img/logo.svg" alt="" width="26" height="26">Chip555</a><p style="margin-top:14px">Chip555 es software libre bajo licencia MIT. Las Chip Cards, CC BY 4.0. Los datasheets son de sus fabricantes y no se redistribuyen. Hecho en San Luis, Argentina, por Tomás Arancibia.</p></div>
+  <nav><a href="https://github.com/ChuchuTEA/Chip555">GitHub</a><a href="https://github.com/ChuchuTEA/Chip555/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/ChuchuTEA/Chip555/blob/main/LICENSE">Licencia</a><a href="https://github.com/ChuchuTEA/Chip555/blob/main/docs/Chip555_Validation_Report.pdf">Informe de validación</a></nav>
+</div></footer>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    var txt=document.getElementById(b.dataset.copy).innerText;
+    var done=function(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)};
+    if(navigator.clipboard){navigator.clipboard.writeText(txt).then(done,function(){})}
+  });
+});
+</script>
+</body>
+</html>
